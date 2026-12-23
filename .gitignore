@@ -1,0 +1,6 @@
+config.json
+known_hosts
+*.tar.gz
+*.partial
+retrieved_results/
+__pycache__/

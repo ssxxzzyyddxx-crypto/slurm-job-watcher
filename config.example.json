@@ -1,0 +1,41 @@
+{
+  "ssh": {
+    "user": "your_hpc_username",
+    "host": "login.hpc.example.edu",
+    "port": 22,
+    "identity_file": "~/.ssh/id_ed25519",
+    "known_hosts_file": "./known_hosts",
+    "strict_host_key_checking": "yes",
+    "force_ipv4": true,
+    "bind_interface": null,
+    "bind_address": null,
+    "connect_timeout_sec": 10,
+    "server_alive_interval_sec": 30
+  },
+  "remote": {
+    "work_dir": "/work/home/your_hpc_username/project_runs",
+    "tail_globs": [
+      "01_*/*.out",
+      "02_*/*.log"
+    ],
+    "tail_lines": 3,
+    "exclude_subdirs": [
+      "tmp",
+      "*.wfc*"
+    ],
+    "extra_files": [
+      "env.sh"
+    ],
+    "verify_job_id_file": "submitted.id"
+  },
+  "local": {
+    "output_dir": "./retrieved_results",
+    "poll_interval_sec": 300,
+    "poll_timeout_sec": 60,
+    "download_timeout_sec": 3600
+  },
+  "jobs": {
+    "100001": "01_dft_relax",
+    "100002": "02_md_production"
+  }
+}
